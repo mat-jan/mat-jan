@@ -29,6 +29,7 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 
 | Projekt | Opis | Technologia |
 |---------|------|-------------|
+| **Przygotowanie Stacji Roboczej** | Skrypty do szybkiego przygotwania stacji roboczej Windows o podstawowe programy. | ![PowerShell](https://img.shields.io/badge/PowerShell-96.9%25-012456?style=flat) ![Shell](https://img.shields.io/badge/Shell-3.1%25-121011?style=flat) |
 | **Disaster Recovery** | Skrypty do eksportu VirtualMachine z Windows Hornetsecurity do Proxmox | ![PowerShell](https://img.shields.io/badge/PowerShell-96.9%25-012456?style=flat) ![Shell](https://img.shields.io/badge/Shell-3.1%25-121011?style=flat) |
 | **File Converter & Images Cropper** | Narzędzie do konwersji i przycięcia obrazów | ![Python](https://img.shields.io/badge/Python-100%25-3776AB?style=flat) |
 | **Weather Check** | Aplikacja do sprawdzania pogody | ![TeX](https://img.shields.io/badge/TeX-51.9%25-3D6117?style=flat) ![HTML](https://img.shields.io/badge/HTML-47.7%25-E34C26?style=flat) ![Python](https://img.shields.io/badge/Python-blue?style=flat) |
@@ -142,6 +143,7 @@ A passionate programmer creating educational solutions and useful applications. 
 
 | Project | Description | Technology |
 |---------|-------------|------------|
+| **Prepare Workstation** | Skrypty do szybkiego przygotwania stacji roboczej Windows o podstawowe programy. | ![PowerShell](https://img.shields.io/badge/PowerShell-96.9%25-012456?style=flat) ![Shell](https://img.shields.io/badge/Shell-3.1%25-121011?style=flat) |
 | **Disaster Recovery** | Scripts to export VirtualMachine from Windows Hornetsecurity to Proxmox | ![PowerShell](https://img.shields.io/badge/PowerShell-96.9%25-012456?style=flat) ![Shell](https://img.shields.io/badge/Shell-3.1%25-121011?style=flat) |
 | **File Converter & Images Cropper** | Tool for image conversion and cropping | ![Python](https://img.shields.io/badge/Python-100%25-3776AB?style=flat) |
 | **Weather Check** | Weather checking application | ![TeX](https://img.shields.io/badge/TeX-51.9%25-3D6117?style=flat) ![HTML](https://img.shields.io/badge/HTML-47.7%25-E34C26?style=flat) ![Python](https://img.shields.io/badge/Python-blue?style=flat) |
