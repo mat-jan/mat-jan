@@ -8,11 +8,12 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 
 ## 🚀 O WebCodeSite Studio
 
-**WebCodeSite Studio** to mój brand, w którym rozwijam swoje umiejętności i tworzę aplikacje komercyjne oraz dla edukacji. 
+**WebCodeSite Studio** to mój brand, który tworzę i rozwijam samodzielnie. Jestem jedynym twórcą i autorem wszystkich projektów w ramach tego studia. 
 
 **Projekty w ramach WebCodeSite.studio:**
 - 📚 **MathClass** - Aplikacja dla nauczycieli do egzaminowania uczniów
 - ✅ **Gold Price Check** - Sprawdzanie ceny złota i raportowanie na Telegrama poprzez bota
+- ♟ **Turniej Szachowy** - Aplikacja do zarządzania turniejem szachowym w systemie szwajcarskim
 
 ---
 
@@ -24,6 +25,7 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 |---------|------|-------------|
 | **MathClass** | App for teachers to exam their pupils | ![JavaScript](https://img.shields.io/badge/JavaScript-99.7%25-F7DF1E?style=flat) ![HTML](https://img.shields.io/badge/HTML-0.3%25-E34C26?style=flat) |
 | **Gold Price Check** | Sprawdzanie ceny złota i raportowanie na Telegrama poprzez bota | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
+| **Turniej Szachowy** | Aplikacja webowa do zarządzania turniejem szachowym (schemat Buerguera), z autoryzacją JWT i własnym backendem na VPS | ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white) |
 
 ### 💻 Projekty Osobiste
 
@@ -49,24 +51,31 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 ![HTML](https://img.shields.io/badge/HTML5-E34C26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 
 ### Backend & Scripting
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-012456?style=for-the-badge&logo=powershell&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell_Script-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)
 
+### Bazy danych & DevOps
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
 ### Specjalizacje
-- 📚 **Aplikacje edukacyjne** - MathClass, systemy sprawdzania wiedzy
+- 📚 **Aplikacje edukacyjne** - MathClass, Turniej Szachowy, systemy sprawdzania wiedzy
 - 🔧 **Automatyzacja** - Skrypty PowerShell, migracja VM
 - 🖼️ **Przetwarzanie obrazów** - Konwertery, przycinanie
-- 🌐 **Web Development** - HTML, CSS, JavaScript, responsive design
+- 🌐 **Web Development** - HTML, CSS, JavaScript, React, responsive design
 - 📊 **Dane** - Obsługa pogody, przetwarzanie danych
+- 🚀 **Wdrożenia VPS** - FastAPI, PostgreSQL, systemd, Ubuntu
 
 ---
 
 ## 💡 O Mnie
 
-Jestem **mid-level developerem** z zamiłowaniem do:
+Jestem **mid-level developerem** i jedynym twórcą **WebCodeSite Studio** — samodzielnie projektuję, koduję i wdrażam wszystkie projekty w ramach tego studia. Moje zamiłowania to:
 - 🎓 Edukacji i narzędzi wspierających nauczanie
 - 🔧 Rozwiązywania praktycznych problemów poprzez kod
 - 🚀 Uczenia się nowych technologii
@@ -83,7 +92,7 @@ Aktualnie rozwijam umiejętności w zakresie:
 
 ### Języki programowania
 - **JavaScript** - 99.7% (MathClass)
-- **Python** - 100% (File Converter, Weather Check)
+- **Python** - 100% (File Converter, Weather Check, Turniej Szachowy)
 - **PowerShell** - 96.9% (Disaster Recovery)
 - **HTML** - 100% (WebCodeSite), 76.5% (ASKOM), 47.7% (Weather Check)
 - **CSS** - 23.5% (ASKOM)
@@ -122,11 +131,12 @@ A passionate programmer creating educational solutions and useful applications. 
 
 ## 🚀 About WebCodeSite Studio
 
-**WebCodeSite Studio** is a team where I develop my skills and create applications for education. Our mission is to deliver high-quality tools for teachers and students.
+**WebCodeSite Studio** is my brand, which I create and develop entirely on my own. I am the sole creator and author of all projects under this studio.
 
 **Our projects:**
 - 📚 **MathClass** - Application for teachers to examine their pupils
 - ✅ **Gold Price Check** - Check gold price and report that on Telegram by bot
+- ♟ **Chess Tournament** - Web app for managing chess tournaments with Swiss system
 
 ---
 
@@ -138,6 +148,7 @@ A passionate programmer creating educational solutions and useful applications. 
 |---------|-------------|------------|
 | **MathClass** | App for teachers to exam their pupils | ![JavaScript](https://img.shields.io/badge/JavaScript-99.7%25-F7DF1E?style=flat) ![HTML](https://img.shields.io/badge/HTML-0.3%25-E34C26?style=flat) |
 | **Gold Price Check** | Check gold price and report that on Telegram by bot | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
+| **Chess Tournament** | Web app for managing chess tournaments (Berger system) with JWT auth and self-hosted backend on VPS | ![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white) |
 
 ### 💻 Personal Projects
 
@@ -163,24 +174,31 @@ A passionate programmer creating educational solutions and useful applications. 
 ![HTML](https://img.shields.io/badge/HTML5-E34C26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 
 ### Backend & Scripting
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-012456?style=for-the-badge&logo=powershell&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell_Script-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)
 
+### Database & DevOps
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
 ### Specializations
-- 📚 **Educational applications** - MathClass, knowledge checking systems
+- 📚 **Educational applications** - MathClass, Chess Tournament, knowledge checking systems
 - 🔧 **Automation** - PowerShell scripts, VM migration
 - 🖼️ **Image processing** - Converters, cropping tools
-- 🌐 **Web Development** - HTML, CSS, JavaScript, responsive design
+- 🌐 **Web Development** - HTML, CSS, JavaScript, React, responsive design
 - 📊 **Data handling** - Weather data, data processing
+- 🚀 **VPS Deployments** - FastAPI, PostgreSQL, systemd, Ubuntu
 
 ---
 
 ## 💡 About Me
 
-I'm a **mid-level developer** passionate about:
+I'm a **mid-level developer** and the sole creator of **WebCodeSite Studio** — I independently design, code, and deploy all projects under this studio. My passions include:
 - 🎓 Education and tools supporting teaching
 - 🔧 Solving practical problems through code
 - 🚀 Learning new technologies
@@ -197,7 +215,7 @@ Currently developing skills in:
 
 ### Programming Languages
 - **JavaScript** - 99.7% (MathClass)
-- **Python** - 100% (File Converter, Weather Check)
+- **Python** - 100% (File Converter, Weather Check, Chess Tournament)
 - **PowerShell** - 96.9% (Disaster Recovery)
 - **HTML** - 100% (WebCodeSite), 76.5% (ASKOM), 47.7% (Weather Check)
 - **CSS** - 23.5% (ASKOM)
