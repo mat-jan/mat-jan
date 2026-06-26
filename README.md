@@ -12,7 +12,7 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 
 **Projekty w ramach WebCodeSite.studio:**
 - 📚 **MathClass** - Aplikacja dla nauczycieli do egzaminowania uczniów
-- ✅ **Gold Check** - System weryfikacji i kontroli jakości
+- ✅ **Gold Price Check** - Sprawdzanie ceny złota i raportowanie na Telegrama poprzez bota
 
 ---
 
@@ -23,7 +23,7 @@ Programista z pasją do tworzenia rozwiązań edukacyjnych i użytecznych aplika
 | Projekt | Opis | Technologia |
 |---------|------|-------------|
 | **MathClass** | App for teachers to exam their pupils | ![JavaScript](https://img.shields.io/badge/JavaScript-99.7%25-F7DF1E?style=flat) ![HTML](https://img.shields.io/badge/HTML-0.3%25-E34C26?style=flat) |
-| **Gold Check** | System weryfikacji i kontroli | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
+| **Gold Price Check** | Sprawdzanie ceny złota i raportowanie na Telegrama poprzez bota | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
 
 ### 💻 Projekty Osobiste
 
@@ -126,7 +126,7 @@ A passionate programmer creating educational solutions and useful applications. 
 
 **Our projects:**
 - 📚 **MathClass** - Application for teachers to examine their pupils
-- ✅ **Gold Check** - Verification and quality control system
+- ✅ **Gold Price Check** - Check gold price and report that on Telegram by bot
 
 ---
 
@@ -137,7 +137,7 @@ A passionate programmer creating educational solutions and useful applications. 
 | Project | Description | Technology |
 |---------|-------------|------------|
 | **MathClass** | App for teachers to exam their pupils | ![JavaScript](https://img.shields.io/badge/JavaScript-99.7%25-F7DF1E?style=flat) ![HTML](https://img.shields.io/badge/HTML-0.3%25-E34C26?style=flat) |
-| **Gold Check** | Verification and quality control system | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
+| **Gold Price Check** | Check gold price and report that on Telegram by bot | ![JavaScript](https://img.shields.io/badge/JavaScript-blue?style=flat) |
 
 ### 💻 Personal Projects
 
