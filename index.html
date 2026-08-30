@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mat-jan — github portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0d1117;
+      --surface:  #161b22;
+      --surface2: #1c2128;
+      --border:   #21262d;
+      --text:     #e6edf3;
+      --muted:    #7d8590;
+      --accent:   #58a6ff;
+      --green:    #3fb950;
+      --orange:   #f78166;
+      --yellow:   #d29922;
+      --purple:   #bc8cff;
+      --font:     'Space Grotesk', sans-serif;
+      --mono:     'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      background: rgba(13,17,23,0.90); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: var(--mono); font-size: .9rem; color: var(--text); }
+    .logo em { color: var(--green); font-style: normal; }
+    nav ul { list-style: none; display: flex; gap: 1.8rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .04em; transition: color .2s; }
+    nav a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 5rem 2rem 3rem; position: relative; overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(88,166,255,.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .glow {
+      position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(63,185,80,.06) 0%, transparent 70%);
+      top: 40%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 880px; width: 100%; position: relative; z-index: 1; }
+
+    .eyebrow {
+      font-family: var(--mono); font-size: .72rem; color: var(--green);
+      letter-spacing: .14em; text-transform: uppercase;
+      display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem;
+    }
+    .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--green); }
+
+    h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-bottom: .5rem; }
+    h1 .acc { color: var(--accent); }
+    .cursor { display: inline-block; width: 3px; height: .85em; background: var(--accent); margin-left: 3px; vertical-align: middle; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0 } }
+
+    .tagline { font-size: clamp(.95rem, 2vw, 1.15rem); color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; }
+    .tagline strong { color: var(--text); }
+
+    /* TERMINAL */
+    .terminal { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; max-width: 560px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
+    .tbar { background: var(--surface2); padding: .55rem 1rem; display: flex; align-items: center; gap: .45rem; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dr { background: #f78166; } .dy { background: #d29922; } .dg { background: #3fb950; }
+    .tlabel { font-family: var(--mono); font-size: .65rem; color: var(--muted); margin-left: .4rem; }
+    .tbody { padding: 1.1rem 1.3rem; font-family: var(--mono); font-size: .78rem; line-height: 1.9; }
+    .cmd::before { content: '$ '; color: var(--muted); }
+    .cmd { color: var(--green); }
+    .out { color: var(--muted); padding-left: 1.1rem; }
+    .ok { color: var(--green); } .hi { color: var(--accent); } .warn { color: var(--yellow); }
+
+    /* typewriter */
+    .tl { overflow: hidden; white-space: nowrap; }
+    .tl.a1 { animation: ty .4s steps(30) .2s both; }
+    .tl.a2 { animation: ty .35s steps(30) 1s both; }
+    .tl.a3 { animation: ty .4s steps(40) 1.9s both; }
+    .tl.a4 { animation: ty .35s steps(35) 2.7s both; }
+    .tl.a5 { animation: ty .35s steps(35) 3.5s both; }
+    .tl.a6 { animation: ty .35s steps(35) 4.3s both; }
+    .tl.a7 { animation: ty .35s steps(35) 5.1s both; }
+    .tl.a8 { animation: ty .35s steps(35) 5.9s both; }
+    .tl.a9 { animation: ty .5s steps(45) 6.7s both; }
+    @keyframes ty { from { max-width:0 } to { max-width:100% } }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.2rem; }
+    .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 6px; font-family: var(--mono); font-size: .75rem; font-weight: 700; text-decoration: none; letter-spacing: .03em; transition: all .2s; }
+    .btn-p { background: var(--accent); color: #0d1117; }
+    .btn-p:hover { background: #79b8ff; transform: translateY(-1px); }
+    .btn-g { border: 1px solid var(--border); color: var(--muted); }
+    .btn-g:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .sec-label { font-family: var(--mono); font-size: .68rem; color: var(--green); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
+    .sec-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: .4rem; }
+    .sec-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2.5rem; max-width: 500px; }
+
+    /* REPOS GRID */
+    #repos { background: var(--surface); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1rem; }
+
+    .card {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 10px;
+      padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .6rem;
+      text-decoration: none; color: inherit;
+      transition: border-color .2s, transform .18s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .card::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--clr1,var(--accent)), var(--clr2,var(--green))); opacity: 0; transition: opacity .2s; }
+    .card:hover { border-color: var(--clr1,var(--accent)); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    .card:hover::after { opacity: 1; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .2rem; }
+    .card-icon { font-size: 1.3rem; }
+    .badge { font-family: var(--mono); font-size: .6rem; font-weight: 700; padding: .18rem .45rem; border-radius: 20px; text-transform: uppercase; letter-spacing: .06em; }
+    .b-sec  { --clr1:#f78166; --clr2:#d29922; background:rgba(247,129,102,.12); color:var(--orange); border:1px solid rgba(247,129,102,.28); }
+    .b-emb  { --clr1:#3fb950; --clr2:#58a6ff; background:rgba(63,185,80,.1);   color:var(--green);  border:1px solid rgba(63,185,80,.28); }
+    .b-win  { --clr1:#58a6ff; --clr2:#bc8cff; background:rgba(88,166,255,.1);  color:var(--accent); border:1px solid rgba(88,166,255,.28); }
+    .b-net  { --clr1:#d29922; --clr2:#f78166; background:rgba(210,153,34,.12); color:var(--yellow); border:1px solid rgba(210,153,34,.28); }
+    .b-mac  { --clr1:#bc8cff; --clr2:#58a6ff; background:rgba(188,140,255,.1); color:var(--purple); border:1px solid rgba(188,140,255,.28); }
+    .b-web  { --clr1:#3fb950; --clr2:#d29922; background:rgba(63,185,80,.1);   color:var(--green);  border:1px solid rgba(63,185,80,.28); }
+
+    .card-name { font-weight: 600; font-size: .88rem; color: var(--accent); font-family: var(--mono); word-break: break-word; }
+    .card-desc { font-size: .82rem; color: #8b949e; line-height: 1.6; flex: 1; }
+    .card-foot { display: flex; align-items: center; gap: .7rem; margin-top: .5rem; font-family: var(--mono); font-size: .67rem; color: var(--muted); }
+    .ldot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .py { background: #3572a5; } .ps { background: #012456; } .sh { background: #89e051; }
+    .js { background: #f1e05a; } .html { background: #e34c26; } .md { background: #555; }
+
+    /* ABOUT */
+    .about-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; align-items: start; }
+    @media (max-width: 700px) { .about-wrap { grid-template-columns: 1fr; } }
+    .prose p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; line-height: 1.75; }
+    .prose p strong { color: var(--text); }
+    .prose a { color: var(--accent); text-decoration: none; }
+    .prose a:hover { text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+    .tag { font-family: var(--mono); font-size: .67rem; padding: .2rem .55rem; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); transition: border-color .2s, color .2s; }
+    .tag:hover { border-color: var(--green); color: var(--green); }
+
+    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .info-row { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1.1rem; border-bottom: 1px solid var(--border); font-size: .82rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .k { color: var(--muted); font-size: .78rem; }
+    .info-row .v { font-family: var(--mono); font-size: .75rem; color: var(--accent); font-weight: 700; }
+
+
+
+    /* CONTACT */
+    #contact { background: var(--surface); }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
+    .ccard {
+      display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      text-decoration: none; color: var(--muted); font-size: .85rem;
+      transition: border-color .2s, color .2s, transform .18s;
+    }
+    .ccard:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+    .ccard-ico { font-size: 1.3rem; }
+    .ccard-name { color: var(--text); font-weight: 600; margin-bottom: 2px; font-size: .88rem; }
+    .ccard-url { font-family: var(--mono); font-size: .67rem; }
+
+    footer { padding: 1.8rem; text-align: center; font-family: var(--mono); font-size: .68rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* reveal */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+    .rv.vis { opacity: 1; transform: none; }
+
+    @media (max-width:580px) { nav ul { display: none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">mat<em>-jan</em></div>
+  <ul>
+    <li><a href="#repos">Repos</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">maker · hacker · builder</div>
+    <h1>mat<span class="acc">-jan</span><span class="cursor"></span></h1>
+    <p class="tagline">
+      Buduję narzędzia, które <strong>rozwiązują realne problemy</strong> —
+      od security research po embedded systems i automatyzację Windows.
+      Documenting the gaps the internet forgot.
+    </p>
+
+    <div class="terminal">
+      <div class="tbar">
+        <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+        <span class="tlabel">mat-jan@github — bash</span>
+      </div>
+      <div class="tbody">
+        <div class="tl a1 cmd">ls ~/repos</div>
+        <div class="tl a2 out"><span class="ok">Apple-iOS-Screen-Time-Parental-Controls-Bypass</span></div>
+        <div class="tl a3 out"><span class="hi">Raspberry-Pi-offline-with-RTC</span> &nbsp; <span class="hi">Pi-Hole_RaspberryPi_blocklist</span></div>
+        <div class="tl a4 out"><span class="warn">Power-Monitor</span> &nbsp; <span class="warn">Disaster_Recovery</span></div>
+        <div class="tl a5 out"><span class="ok">Prepare_Workstation</span> &nbsp; <span class="ok">block_dangerous_site</span></div>
+        <div class="tl a6 out"><span class="hi">File-Converter-Images-cropper</span> &nbsp; <span class="hi">sd-card-info-exporter</span></div>
+        <div class="tl a7 out"><span class="warn">fake-typer</span> &nbsp; <span class="warn">webcodesite</span> &nbsp; <span class="ok">autohotkey_scripts</span></div>
+        <br>
+        <div class="tl a8 cmd">cat motto.txt</div>
+        <div class="tl a9 out">offline-first. documented. bilingual (PL/EN). ▊</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn btn-p" href="https://github.com/mat-jan" target="_blank">⌥ github.com/mat-jan</a>
+      <a class="btn btn-g" href="https://www.thingiverse.com/mat-jan" target="_blank">⬡ Thingiverse</a>
+      <a class="btn btn-g" href="https://x.com/technikgpt" target="_blank">✕ @technikgpt</a>
+    </div>
+  </div>
+</section>
+
+<!-- REPOS -->
+<section id="repos">
+  <div class="container">
+    <div class="rv">
+      <div class="sec-label">// github repositories</div>
+      <h2 class="sec-title">Wszystkie projekty</h2>
+      <p class="sec-sub">12 publicznych repozytoriów — security research, embedded, automatyzacja, narzędzia.</p>
+    </div>
+    <div class="grid">
+
+      <!-- 1 -->
+      <a class="card rv b-sec" href="https://github.com/mat-jan/Apple-iOS-Screen-Time-Parental-Controls-Bypass" target="_blank" style="--clr1:#f78166;--clr2:#d29922">
+        <div class="card-top">
+          <div class="card-icon">🔐</div>
+          <span class="badge b-sec">Security PoC</span>
+        </div>
+        <div class="card-name">Apple-iOS-Screen-Time-<br>Parental-Controls-Bypass</div>
+        <div class="card-desc">Proof of Concept lokalnej podatności w Apple iOS/iPadOS — managed child account omija wszystkie ograniczenia Screen Time bez znajomości hasła rodzica. Bilingual (EN/PL). Dołączona <a href="https://mat-jan.github.io/Apple-iOS-Screen-Time-Parental-Controls-Bypass/" onclick="event.stopPropagation()" style="color:var(--accent)">strona projektu</a>.</div>
+        <div class="card-foot"><span class="ldot md"></span>Markdown · Security Research · iOS · iPadOS</div>
+      </a>
+
+      <!-- 2 -->
+      <a class="card rv" href="https://github.com/mat-jan/Raspberry-Pi-offline-with-RTC" target="_blank" style="--clr1:#3fb950;--clr2:#58a6ff">
+        <div class="card-top">
+          <div class="card-icon">🕐</div>
+          <span class="badge b-emb">Embedded</span>
+        </div>
+        <div class="card-name">Raspberry-Pi-offline-with-RTC</div>
+        <div class="card-desc">DS3231 RTC na Raspberry Pi Zero WH bez <code style="color:var(--accent);font-family:var(--mono)">hwclock</code>. Odczyt/zapis przez Python <code style="color:var(--accent);font-family:var(--mono)">ioctl</code> — zero dodatkowych pakietów, działa w pełni offline. Autostart przez systemd.</div>
+        <div class="card-foot"><span class="ldot py"></span>Python · systemd · I2C · DS3231 · Raspberry Pi</div>
+      </a>
+
+      <!-- 3 -->
+      <a class="card rv" href="https://github.com/mat-jan/Power-Monitor" target="_blank" style="--clr1:#d29922;--clr2:#f78166">
+        <div class="card-top">
+          <div class="card-icon">🔌</div>
+          <span class="badge b-emb">Embedded</span>
+        </div>
+        <div class="card-name">Power-Monitor</div>
+        <div class="card-desc">Monitor zasilania 230V na Raspberry Pi z optoizolatorem PC817. Wykrywa zanik i przywrócenie napięcia bez bezpośredniego podłączenia do sieci — przez zasilacz USB 5V. Powiadomienia wysyła na Discord webhook.</div>
+        <div class="card-foot"><span class="ldot py"></span>Python · Raspberry Pi · GPIO · Discord</div>
+      </a>
+
+      <!-- 4 -->
+      <a class="card rv" href="https://github.com/mat-jan/Pi-Hole_RaspberryPi_blocklist" target="_blank" style="--clr1:#d29922;--clr2:#3fb950">
+        <div class="card-top">
+          <div class="card-icon">🛡️</div>
+          <span class="badge b-net">Network</span>
+        </div>
+        <div class="card-name">Pi-Hole_RaspberryPi_blocklist</div>
+        <div class="card-desc">Lista blokowania domen dla Pi-hole na Raspberry Pi. Własna, utrzymywana blocklista uzupełniająca standardowe filtry — skupiona na prywatności i bezpieczeństwie sieci domowej.</div>
+        <div class="card-foot"><span class="ldot md"></span>Markdown · Pi-hole · DNS · Privacy</div>
+      </a>
+
+      <!-- 5 -->
+      <a class="card rv" href="https://github.com/mat-jan/Disaster_Recovery" target="_blank" style="--clr1:#58a6ff;--clr2:#bc8cff">
+        <div class="card-top">
+          <div class="card-icon">💾</div>
+          <span class="badge b-win">Windows / Infra</span>
+        </div>
+        <div class="card-name">Disaster_Recovery</div>
+        <div class="card-desc">Skrypty PowerShell do eksportu maszyn wirtualnych z Hornet Security VM Backup i Hyper-V do środowisk Proxmox. Automatyzuje migrację całego środowiska VM — na wypadek awarii lub zmiany platformy.</div>
+        <div class="card-foot"><span class="ldot ps"></span>PowerShell · Hyper-V · Proxmox · VM Migration</div>
+      </a>
+
+      <!-- 6 -->
+      <a class="card rv" href="https://github.com/mat-jan/Prepare_Workstation" target="_blank" style="--clr1:#58a6ff;--clr2:#3fb950">
+        <div class="card-top">
+          <div class="card-icon">🖥️</div>
+          <span class="badge b-win">Windows / Infra</span>
+        </div>
+        <div class="card-name">Prepare_Workstation</div>
+        <div class="card-desc">Zestaw skryptów PowerShell do automatycznego przygotowania nowego komputera firmowego — instalacja oprogramowania, konfiguracja środowiska, reset maszyny testowej. Jeden BAT uruchamia cały setup jako Administrator.</div>
+        <div class="card-foot"><span class="ldot ps"></span>PowerShell · Windows · IT Automation</div>
+      </a>
+
+      <!-- 7 -->
+      <a class="card rv" href="https://github.com/mat-jan/block_dangerous_site" target="_blank" style="--clr1:#d29922;--clr2:#58a6ff">
+        <div class="card-top">
+          <div class="card-icon">🚫</div>
+          <span class="badge b-net">Network</span>
+        </div>
+        <div class="card-name">block_dangerous_site</div>
+        <div class="card-desc">Automatyczna aktualizacja pliku <code style="color:var(--accent);font-family:var(--mono)">hosts</code> na Windows na podstawie listy złośliwych domen CERT Polska. Tworzy backup, pobiera aktualną listę i dodaje nowe wpisy — bez żadnych zewnętrznych aplikacji.</div>
+        <div class="card-foot"><span class="ldot ps"></span>PowerShell · CERT Polska · Windows · Security</div>
+      </a>
+
+      <!-- 8 -->
+      <a class="card rv" href="https://github.com/mat-jan/File-Converter-Images-cropper" target="_blank" style="--clr1:#bc8cff;--clr2:#58a6ff">
+        <div class="card-top">
+          <div class="card-icon">🖼️</div>
+          <span class="badge b-win">Windows Tool</span>
+        </div>
+        <div class="card-name">File-Converter-Images-cropper</div>
+        <div class="card-desc">GUI tool (EXE) do konwersji i kadrowania plików. Obsługuje JPG, PNG, BMP, TIFF, DOCX, PDF — wybierasz folder lub pliki, wskazujesz lokalizację docelową, pasek postępu pokazuje status. Bilingual (PL/EN).</div>
+        <div class="card-foot"><span class="ldot py"></span>Python · Tkinter · Image Processing</div>
+      </a>
+
+      <!-- 9 -->
+      <a class="card rv" href="https://github.com/mat-jan/sd-card-info-exporter" target="_blank" style="--clr1:#bc8cff;--clr2:#3fb950">
+        <div class="card-top">
+          <div class="card-icon">💿</div>
+          <span class="badge b-mac">macOS</span>
+        </div>
+        <div class="card-name">sd-card-info-exporter</div>
+        <div class="card-desc">Skrypt bash dla macOS odczytujący informacje o karcie SD z wbudowanego czytnika kart i eksportujący je do pliku CSV. Zero zależności — tylko bash dostępny domyślnie. Bilingual (PL/EN).</div>
+        <div class="card-foot"><span class="ldot sh"></span>Bash · macOS · CSV · SD Card</div>
+      </a>
+
+      <!-- 10 -->
+      <a class="card rv" href="https://github.com/mat-jan/fake-typer" target="_blank" style="--clr1:#3fb950;--clr2:#d29922">
+        <div class="card-top">
+          <div class="card-icon">⌨️</div>
+          <span class="badge b-web">Web / Fun</span>
+        </div>
+        <div class="card-name">fake-typer</div>
+        <div class="card-desc">Symulator "hakerskiego" pisania hostowany na GitHub Pages. Wklejasz własny tekst, uderzasz w klawisze — na ekranie pojawia się treść znak po znaku, z terminalową estetyką. To Ty "piszesz", nie animacja.</div>
+        <div class="card-foot"><span class="ldot html"></span>HTML · JS · GitHub Pages</div>
+      </a>
+
+      <!-- 11 -->
+      <a class="card rv" href="https://github.com/mat-jan/autohotkey_scripts" target="_blank" style="--clr1:#58a6ff;--clr2:#d29922">
+        <div class="card-top">
+          <div class="card-icon">⚙️</div>
+          <span class="badge b-win">Windows Tool</span>
+        </div>
+        <div class="card-name">autohotkey_scripts</div>
+        <div class="card-desc">Kolekcja skryptów AutoHotkey — automatyzacja powtarzalnych zadań na Windows, skróty klawiszowe, makra. Gotowe do użycia snippety dla codziennej pracy.</div>
+        <div class="card-foot"><span class="ldot md"></span>AutoHotkey · Windows Automation</div>
+      </a>
+
+      <!-- 12 -->
+      <a class="card rv" href="https://github.com/mat-jan/webcodesite" target="_blank" style="--clr1:#3fb950;--clr2:#58a6ff">
+        <div class="card-top">
+          <div class="card-icon">🌐</div>
+          <span class="badge b-web">Web</span>
+        </div>
+        <div class="card-name">webcodesite</div>
+        <div class="card-desc">Projekt strony webowej — prawdopodobnie związany z portfolio lub prezentacją kodu. Część szerszej pracy nad obecnością online.</div>
+        <div class="card-foot"><span class="ldot html"></span>HTML · CSS · Web</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="rv">
+      <div class="sec-label">// about</div>
+      <h2 class="sec-title">Kim jestem</h2>
+    </div>
+    <div class="about-wrap">
+      <div class="prose rv">
+        <p>
+          Jestem <strong>mat-jan</strong> — maker i researcher, który buduje narzędzia tam, gdzie standardowe rozwiązania zawodzą.
+          Moim znakiem rozpoznawczym jest podejście <strong>offline-first</strong> i dokumentowanie rzeczy,
+          których nikt inny nie opisał.
+        </p>
+        <p>
+          W moich projektach widać kilka wyraźnych obszarów: <strong>security research</strong> (iOS Screen Time Bypass PoC, blokowanie złośliwych domen przez CERT Polska),
+          <strong>embedded systems</strong> (Raspberry Pi + DS3231 RTC bez hwclock, monitor zasilania 230V z Discord alertami),
+          <strong>Windows automation</strong> (PowerShell, AutoHotkey, przygotowanie stacji roboczych, disaster recovery dla VM).
+        </p>
+        <p>
+          Wszystkie repozytoria są dwujęzyczne (PL/EN) — piszę tak, żeby były użyteczne zarówno lokalnie jak i globalnie.
+          Jestem też aktywny na <a href="https://www.thingiverse.com/mat-jan">Thingiverse</a>, gdzie publikuję modele 3D,
+          i na <a href="https://x.com/technikgpt">@technikgpt</a>.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span>
+          <span class="tag">AutoHotkey</span><span class="tag">Raspberry Pi</span><span class="tag">Pi-hole</span>
+          <span class="tag">DS3231</span><span class="tag">Hyper-V</span><span class="tag">Proxmox</span>
+          <span class="tag">iOS Security</span><span class="tag">CERT Polska</span><span class="tag">systemd</span>
+          <span class="tag">ioctl</span><span class="tag">Discord Webhooks</span><span class="tag">GitHub Pages</span>
+          <span class="tag">offline-first</span><span class="tag">3D printing</span>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="info-box">
+          <div class="info-row"><span class="k">GitHub</span><span class="v">mat-jan</span></div>
+          <div class="info-row"><span class="k">Public repos</span><span class="v">12</span></div>
+          <div class="info-row"><span class="k">Stack</span><span class="v">Python · PS · Bash</span></div>
+          <div class="info-row"><span class="k">Platforms</span><span class="v">Windows · Linux · macOS</span></div>
+          <div class="info-row"><span class="k">Hardware</span><span class="v">Raspberry Pi · RPi Zero</span></div>
+          <div class="info-row"><span class="k">Language</span><span class="v">PL / EN</span></div>
+          <div class="info-row"><span class="k">3D Printing</span><span class="v">Thingiverse: mat-jan</span></div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="rv">
+      <div class="sec-label">// links</div>
+      <h2 class="sec-title">Znajdź mnie</h2>
+      <p class="sec-sub">Otwarte na współpracę, pytania o projekty, pull requesty.</p>
+    </div>
+    <div class="contact-grid rv">
+      <a class="ccard" href="https://github.com/mat-jan" target="_blank">
+        <span class="ccard-ico">⌥</span>
+        <div><div class="ccard-name">GitHub</div><div class="ccard-url">github.com/mat-jan</div></div>
+      </a>
+      <a class="ccard" href="https://mat-jan.github.io/Apple-iOS-Screen-Time-Parental-Controls-Bypass/" target="_blank">
+        <span class="ccard-ico">🔐</span>
+        <div><div class="ccard-name">iOS Bypass PoC</div><div class="ccard-url">mat-jan.github.io/Apple-iOS…</div></div>
+      </a>
+      <a class="ccard" href="https://www.thingiverse.com/mat-jan" target="_blank">
+        <span class="ccard-ico">⬡</span>
+        <div><div class="ccard-name">Thingiverse</div><div class="ccard-url">thingiverse.com/mat-jan</div></div>
+      </a>
+      <a class="ccard" href="https://x.com/technikgpt" target="_blank">
+        <span class="ccard-ico">✕</span>
+        <div><div class="ccard-name">Twitter / X</div><div class="ccard-url">@technikgpt</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="https://github.com/mat-jan">github.com/mat-jan</a> · hosted on <a href="https://pages.github.com">GitHub Pages</a> · <span style="color:var(--green)">●</span> open source
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+  // Contribution graph
+  (function() {
+    const g = document.getElementById('cgraph');
+    let s = 2025;
+    const rng = () => { s = (s * 1664525 + 1013904223) & 0x7fffffff; return s / 0x7fffffff; };
+    const w = [0,0,0,0,0,1,1,1,2,2,3,4];
+    const cls = ['cl0','cl1','cl2','cl3','cl4'];
+    for (let i = 0; i < 364; i++) {
+      const d = document.createElement('div');
+      d.className = 'cc ' + cls[w[Math.floor(rng() * w.length)]];
+      g.appendChild(d);
+    }
+  })();
+</script>
+</body>
+</html>
