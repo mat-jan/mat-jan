@@ -253,6 +253,40 @@
         border-bottom: 1px solid var(--border);
         font-size: .85rem;
       }
+      .terminal {
+        width: 100%;
+        max-width: 560px;
+      }
+
+      .tbody {
+        overflow-x: auto;
+      }
+
+      .tl.out {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      @media (max-width: 580px) {
+        .terminal {
+          border-radius: 14px;
+        }
+
+        .tbody {
+          padding: .9rem;
+          font-size: .72rem;
+          line-height: 1.7;
+        }
+
+        .tl.cmd {
+          white-space: nowrap;
+        }
+
+        .tl.out {
+          padding-left: .8rem;
+        }
+      }
       nav ul#main-menu li:last-child a { border-bottom: none; }
     }
   </style>
