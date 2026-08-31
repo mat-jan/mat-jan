@@ -42,6 +42,36 @@
     nav a { color: var(--muted); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .04em; transition: color .2s; }
     nav a:hover { color: var(--text); }
 
+    /* MOBILE MENU TOGGLE */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu-toggle:hover { border-color: var(--green); }
+    .menu-toggle span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
     /* HERO */
     .hero {
       min-height: 100vh; display: flex; align-items: center;
@@ -113,6 +143,7 @@
     .sec-label { font-family: var(--mono); font-size: .68rem; color: var(--green); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
     .sec-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: .4rem; }
     .sec-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2.5rem; max-width: 500px; }
+    .sec-sub #repo-count { color: var(--accent); font-family: var(--mono); font-weight: 700; }
 
     /* REPOS GRID */
     #repos { background: var(--surface); }
@@ -189,14 +220,53 @@
       color: var(--accent);
       text-decoration: underline;
       }
-    @media (max-width:580px) { nav ul { display: none; } }
+
+    /* MOBILE NAV */
+    @media (max-width:580px) {
+      .menu-toggle { display: flex; }
+
+      nav ul#main-menu {
+        position: fixed;
+        top: 52px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(13,17,23,0.98);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height .3s ease, opacity .25s ease;
+        padding: 0 2rem;
+      }
+      nav ul#main-menu.open {
+        max-height: 240px;
+        opacity: 1;
+        padding: .6rem 2rem 1rem;
+      }
+      nav ul#main-menu li { width: 100%; }
+      nav ul#main-menu a {
+        display: block;
+        padding: .75rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: .85rem;
+      }
+      nav ul#main-menu li:last-child a { border-bottom: none; }
+    }
   </style>
 </head>
 <body>
 
 <nav>
   <div class="logo">mat<em>-jan</em></div>
-  <ul>
+  <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul id="main-menu">
     <li><a href="#repos">Repos</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -208,7 +278,7 @@
   <div class="grid-bg"></div>
   <div class="glow"></div>
   <div class="hero-inner">
-    <div class="eyebrow">maker · hacker · builder</div>
+    <div class="eyebrow">developer · hacker · builder</div>
     <h1>mat<span class="acc">-jan</span><span class="cursor"></span></h1>
     <p class="tagline">
       Buduję narzędzia, które <strong>rozwiązują realne problemy</strong> —
@@ -221,18 +291,32 @@
         <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
         <span class="tlabel">mat-jan@github — bash</span>
       </div>
-      <div class="tbody">
-        <div class="tl a1 cmd">ls ~/repos</div>
-        <div class="tl a2 out"><span class="ok">Apple-iOS-Screen-Time-Parental-Controls-Bypass</span></div>
-        <div class="tl a3 out"><span class="hi">Raspberry-Pi-offline-with-RTC</span> &nbsp; <span class="hi">Pi-Hole_RaspberryPi_blocklist</span></div>
-        <div class="tl a4 out"><span class="warn">Power-Monitor</span> &nbsp; <span class="warn">Disaster_Recovery</span></div>
-        <div class="tl a5 out"><span class="ok">Prepare_Workstation</span> &nbsp; <span class="ok">block_dangerous_site</span></div>
-        <div class="tl a6 out"><span class="hi">File-Converter-Images-cropper</span> &nbsp; <span class="hi">sd-card-info-exporter</span></div>
-        <div class="tl a7 out"><span class="warn">fake-typer</span> &nbsp; <span class="warn">webcodesite</span> &nbsp; <span class="ok">autohotkey_scripts</span></div>
+        <div class="tl a1 cmd">whoami</div>
+          <div class="tl a2 out"><span class="ok">mat-jan</span> — developer · researcher · builder</div>
+
+        <div class="tl a3 cmd">cat focus.txt</div>
+        <div class="tl a4 out">
+          <span class="hi">security research</span> ·
+          <span class="hi">embedded systems</span> ·
+          <span class="hi">automation</span>
+        </div>
+
+        <div class="tl a5 cmd">systemctl status mat-jan</div>
+        <div class="tl a6 out">active (running) —
+          <span class="ok">building useful tools</span>
+        </div>
+
+        <div class="tl a7 cmd">cat principles.txt</div>
+        <div class="tl a8 out">
+          offline-first · documented · bilingual · open source
+        </div>
+
         <br>
-        <div class="tl a8 cmd">cat motto.txt</div>
-        <div class="tl a9 out">offline-first. documented. bilingual (PL/EN). ▊</div>
-      </div>
+
+        <div class="tl a9 cmd">./current-project.sh</div>
+        <div class="tl a10 out">
+            <span class="warn">researching</span> · prototyping · shipping
+        </div>
     </div>
 
     <div class="hero-btns">
@@ -249,7 +333,7 @@
     <div class="rv">
       <div class="sec-label">// github repositories</div>
       <h2 class="sec-title">Wszystkie projekty</h2>
-      <p class="sec-sub">12 publicznych repozytoriów — security research, embedded, automatyzacja, narzędzia.</p>
+      <p class="sec-sub"><span id="repo-count">12</span> publicznych repozytoriów — security research, embedded, automatyzacja, narzędzia.</p>
     </div>
     <div class="grid">
 
@@ -405,7 +489,7 @@
     <div class="about-wrap">
       <div class="prose rv">
         <p>
-          Jestem <strong>mat-jan</strong> — maker i researcher, który buduje narzędzia tam, gdzie standardowe rozwiązania zawodzą.
+          Jestem <strong>mat-jan</strong> — developer i researcher, który buduje narzędzia tam, gdzie standardowe rozwiązania zawodzą.
           Moim znakiem rozpoznawczym jest podejście <strong>offline-first</strong> i dokumentowanie rzeczy,
           których nikt inny nie opisał.
         </p>
@@ -480,18 +564,49 @@
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.08 });
   document.querySelectorAll('.rv').forEach(el => obs.observe(el));
 
-  // Contribution graph
+  // Dynamiczna liczba publicznych repozytoriów z GitHub API
   (function() {
-    const g = document.getElementById('cgraph');
-    let s = 2025;
-    const rng = () => { s = (s * 1664525 + 1013904223) & 0x7fffffff; return s / 0x7fffffff; };
-    const w = [0,0,0,0,0,1,1,1,2,2,3,4];
-    const cls = ['cl0','cl1','cl2','cl3','cl4'];
-    for (let i = 0; i < 364; i++) {
-      const d = document.createElement('div');
-      d.className = 'cc ' + cls[w[Math.floor(rng() * w.length)]];
-      g.appendChild(d);
-    }
+    const repoCount = document.getElementById('repo-count');
+    if (!repoCount) return;
+    fetch('https://api.github.com/users/mat-jan/repos?per_page=100')
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub API error');
+        return response.json();
+      })
+      .then(repos => {
+        const publicRepos = repos.filter(r => r.private === false);
+        repoCount.textContent = publicRepos.length;
+      })
+      .catch(() => {
+        repoCount.textContent = 'kilka';
+      });
+  })();
+
+  // Mobilne menu (hamburger)
+  (function() {
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('main-menu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // zamknij po kliknięciu poza menu
+    document.addEventListener('click', (e) => {
+      if (!menu.classList.contains('open')) return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
   })();
 </script>
 </body>
