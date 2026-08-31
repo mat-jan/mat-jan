@@ -185,7 +185,10 @@
     /* reveal */
     .rv { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
     .rv.vis { opacity: 1; transform: none; }
-
+    .project-link {
+      color: var(--accent);
+      text-decoration: underline;
+      }
     @media (max-width:580px) { nav ul { display: none; } }
   </style>
 </head>
@@ -256,9 +259,15 @@
           <div class="card-icon">🔐</div>
           <span class="badge b-sec">Security PoC</span>
         </div>
-        <div class="card-name">Apple-iOS-Screen-Time-<br>Parental-Controls-Bypass</div>
-        <div class="card-desc">Proof of Concept lokalnej podatności w Apple iOS/iPadOS — managed child account omija wszystkie ograniczenia Screen Time bez znajomości hasła rodzica. Bilingual (EN/PL). Dołączona <a href="https://mat-jan.github.io/Apple-iOS-Screen-Time-Parental-Controls-Bypass/" onclick="event.stopPropagation()" style="color:var(--accent)">strona projektu</a>.</div>
-        <div class="card-foot"><span class="ldot md"></span>Markdown · Security Research · iOS · iPadOS</div>
+        <div class="card-name">
+          Apple-iOS-Screen-Time-<br>
+          Parental-Controls-Bypass
+        </div>
+        <div class="card-desc">
+          Proof of Concept lokalnej podatności w Apple iOS/iPadOS — managed child account omija wszystkie ograniczenia Screen Time bez znajomości hasła rodzica. Bilingual (EN/PL). Dołączona <span class="project-link">strona projektu</span>.</div>
+        <div class="card-foot">
+          <span class="ldot md"></span>
+          Markdown · Security Research · iOS · iPadOS</div>
       </a>
 
       <!-- 2 -->
@@ -443,16 +452,12 @@
     <div class="rv">
       <div class="sec-label">// links</div>
       <h2 class="sec-title">Znajdź mnie</h2>
-      <p class="sec-sub">Otwarte na współpracę, pytania o projekty, pull requesty.</p>
+      <p class="sec-sub">Otwarty na współpracę, pytania o projekty, pull requesty.</p>
     </div>
     <div class="contact-grid rv">
       <a class="ccard" href="https://github.com/mat-jan" target="_blank">
         <span class="ccard-ico">⌥</span>
         <div><div class="ccard-name">GitHub</div><div class="ccard-url">github.com/mat-jan</div></div>
-      </a>
-      <a class="ccard" href="https://mat-jan.github.io/Apple-iOS-Screen-Time-Parental-Controls-Bypass/" target="_blank">
-        <span class="ccard-ico">🔐</span>
-        <div><div class="ccard-name">iOS Bypass PoC</div><div class="ccard-url">mat-jan.github.io/Apple-iOS…</div></div>
       </a>
       <a class="ccard" href="https://www.thingiverse.com/mat-jan" target="_blank">
         <span class="ccard-ico">⬡</span>
@@ -467,7 +472,7 @@
 </section>
 
 <footer>
-  <a href="https://github.com/mat-jan">github.com/mat-jan</a> · hosted on <a href="https://pages.github.com">GitHub Pages</a> · <span style="color:var(--green)">●</span> open source
+  <a href="https://matjan.dev">matjan.dev</a> · hosted on <a href="https://pages.github.com">GitHub Pages</a> · <span style="color:var(--green)">●</span> open source
 </footer>
 
 <script>
