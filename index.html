@@ -1,691 +1,396 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mat-jan — security research, embedded, automatyzacja</title>
+  <meta name="description" content="Projekty mat-jan: security research, systemy wbudowane na Raspberry Pi, automatyzacja Windows i aplikacje webowe. Offline-first, dokumentacja po polsku i angielsku." />
+  <meta name="theme-color" content="#121513" />
+  <meta property="og:title" content="mat-jan" />
+  <meta property="og:description" content="Narzędzia tam, gdzie gotowe rozwiązania zawodzą: security research, embedded, automatyzacja Windows." />
+  <meta property="og:url" content="https://matjan.dev" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mat-jan — github portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:       #0d1117;
-      --surface:  #161b22;
-      --surface2: #1c2128;
-      --border:   #21262d;
-      --text:     #e6edf3;
-      --muted:    #7d8590;
-      --accent:   #58a6ff;
-      --green:    #3fb950;
-      --orange:   #f78166;
-      --yellow:   #d29922;
-      --purple:   #bc8cff;
-      --font:     'Space Grotesk', sans-serif;
-      --mono:     'JetBrains Mono', monospace;
+      color-scheme: dark;
+      --paper:  #121513;
+      --ink:    #E7E9E4;
+      --muted:  #99A19B;
+      --rule:   #2B312E;
+      --accent: #6EC3A5;
+      --tint:   #1A201D;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      --gutter: clamp(1.25rem, 5vw, 3rem);
     }
 
     html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; overflow-x: hidden; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 52px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2rem;
-      background: rgba(13,17,23,0.90); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo { font-family: var(--mono); font-size: .9rem; color: var(--text); }
-    .logo em { color: var(--green); font-style: normal; }
-    nav ul { list-style: none; display: flex; gap: 1.8rem; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .04em; transition: color .2s; }
-    nav a:hover { color: var(--text); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 
-    /* MOBILE MENU TOGGLE */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      width: 34px;
-      height: 34px;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      cursor: pointer;
-      padding: 0;
-      z-index: 110;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .menu-toggle:hover { border-color: var(--green); }
-    .menu-toggle span {
-      display: block;
-      width: 16px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: transform .25s ease, opacity .2s ease;
-    }
-    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* HEADER */
+    header { border-bottom: 1px solid var(--rule); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+    .wordmark { font-weight: 600; font-size: 1.05rem; text-decoration: none; letter-spacing: -.01em; }
+    nav ul { list-style: none; display: flex; gap: clamp(1rem, 3vw, 2rem); }
+    nav a { text-decoration: none; color: var(--muted); font-size: .95rem; padding: .4rem 0; }
+    nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 
     /* HERO */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 5rem 2rem 3rem; position: relative; overflow: hidden;
-    }
-    .grid-bg {
-      position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(88,166,255,.05) 1px, transparent 1px);
-      background-size: 30px 30px;
-    }
-    .glow {
-      position: absolute; width: 700px; height: 700px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(63,185,80,.06) 0%, transparent 70%);
-      top: 40%; left: 50%; transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .hero-inner { max-width: 880px; width: 100%; position: relative; z-index: 1; }
-
-    .eyebrow {
-      font-family: var(--mono); font-size: .72rem; color: var(--green);
-      letter-spacing: .14em; text-transform: uppercase;
-      display: flex; align-items: center; gap: .6rem; margin-bottom: 1.4rem;
-    }
-    .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--green); }
-
-    h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; margin-bottom: .5rem; }
-    h1 .acc { color: var(--accent); }
-    .cursor { display: inline-block; width: 3px; height: .85em; background: var(--accent); margin-left: 3px; vertical-align: middle; animation: blink 1s step-end infinite; }
-    @keyframes blink { 50% { opacity: 0 } }
-
-    .tagline { font-size: clamp(.95rem, 2vw, 1.15rem); color: var(--muted); max-width: 540px; margin-bottom: 2.5rem; }
-    .tagline strong { color: var(--text); }
-
-    /* TERMINAL */
-    .terminal { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; max-width: 560px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
-    .tbar { background: var(--surface2); padding: .55rem 1rem; display: flex; align-items: center; gap: .45rem; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dr { background: #f78166; } .dy { background: #d29922; } .dg { background: #3fb950; }
-    .tlabel { font-family: var(--mono); font-size: .65rem; color: var(--muted); margin-left: .4rem; }
-    .tbody { padding: 1.1rem 1.3rem; font-family: var(--mono); font-size: .78rem; line-height: 1.9; }
-    .cmd::before { content: '$ '; color: var(--muted); }
-    .cmd { color: var(--green); }
-    .out { color: var(--muted); padding-left: 1.1rem; }
-    .ok { color: var(--green); } .hi { color: var(--accent); } .warn { color: var(--yellow); }
-
-    /* typewriter */
-    .tl { overflow: hidden; white-space: nowrap; }
-    .tl.a1 { animation: ty .4s steps(30) .2s both; }
-    .tl.a2 { animation: ty .35s steps(30) 1s both; }
-    .tl.a3 { animation: ty .4s steps(40) 1.9s both; }
-    .tl.a4 { animation: ty .35s steps(35) 2.7s both; }
-    .tl.a5 { animation: ty .35s steps(35) 3.5s both; }
-    .tl.a6 { animation: ty .35s steps(35) 4.3s both; }
-    .tl.a7 { animation: ty .35s steps(35) 5.1s both; }
-    .tl.a8 { animation: ty .35s steps(35) 5.9s both; }
-    .tl.a9 { animation: ty .5s steps(45) 6.7s both; }
-    @keyframes ty { from { max-width:0 } to { max-width:100% } }
-
-    .hero-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.2rem; }
-    .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 6px; font-family: var(--mono); font-size: .75rem; font-weight: 700; text-decoration: none; letter-spacing: .03em; transition: all .2s; }
-    .btn-p { background: var(--accent); color: #0d1117; }
-    .btn-p:hover { background: #79b8ff; transform: translateY(-1px); }
-    .btn-g { border: 1px solid var(--border); color: var(--muted); }
-    .btn-g:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+    .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 9vw, 6.5rem); }
+    h1 { font-size: clamp(2.3rem, 6.2vw, 4.4rem); font-weight: 500; line-height: 1.06; letter-spacing: -.028em; max-width: 17ch; }
+    .lead { margin-top: 1.75rem; max-width: 56ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); line-height: 1.65; }
+    .hero-links { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+    .hero-links a { font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .hero-links a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
     /* SECTIONS */
-    section { padding: 5rem 2rem; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    .sec-label { font-family: var(--mono); font-size: .68rem; color: var(--green); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
-    .sec-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: .4rem; }
-    .sec-sub { color: var(--muted); font-size: .9rem; margin-bottom: 2.5rem; max-width: 500px; }
-    .sec-sub #repo-count { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+    section { padding: clamp(3rem, 7vw, 5rem) 0; scroll-margin-top: 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.2; }
+    .section-intro { color: var(--muted); max-width: 60ch; margin-top: .6rem; }
 
-    /* REPOS GRID */
-    #repos { background: var(--surface); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1rem; }
-
-    .card {
-      background: #0d1117; border: 1px solid #30363d; border-radius: 10px;
-      padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .6rem;
-      text-decoration: none; color: inherit;
-      transition: border-color .2s, transform .18s, box-shadow .2s;
-      position: relative; overflow: hidden;
+    /* FILTERS */
+    .filters { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; margin: 2rem 0 .5rem; }
+    .filters button {
+      font: inherit; font-size: .95rem; color: var(--muted); background: none; border: 0;
+      border-bottom: 2px solid transparent; padding: .5rem 0; cursor: pointer;
     }
-    .card::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--clr1,var(--accent)), var(--clr2,var(--green))); opacity: 0; transition: opacity .2s; }
-    .card:hover { border-color: var(--clr1,var(--accent)); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
-    .card:hover::after { opacity: 1; }
+    .filters button:hover { color: var(--ink); }
+    .filters button[aria-pressed="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--accent); }
+    .filters .n { color: var(--muted); font-weight: 400; margin-left: .3rem; font-variant-numeric: tabular-nums; }
 
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .2rem; }
-    .card-icon { font-size: 1.3rem; }
-    .badge { font-family: var(--mono); font-size: .6rem; font-weight: 700; padding: .18rem .45rem; border-radius: 20px; text-transform: uppercase; letter-spacing: .06em; }
-    .b-sec  { --clr1:#f78166; --clr2:#d29922; background:rgba(247,129,102,.12); color:var(--orange); border:1px solid rgba(247,129,102,.28); }
-    .b-emb  { --clr1:#3fb950; --clr2:#58a6ff; background:rgba(63,185,80,.1);   color:var(--green);  border:1px solid rgba(63,185,80,.28); }
-    .b-win  { --clr1:#58a6ff; --clr2:#bc8cff; background:rgba(88,166,255,.1);  color:var(--accent); border:1px solid rgba(88,166,255,.28); }
-    .b-net  { --clr1:#d29922; --clr2:#f78166; background:rgba(210,153,34,.12); color:var(--yellow); border:1px solid rgba(210,153,34,.28); }
-    .b-mac  { --clr1:#bc8cff; --clr2:#58a6ff; background:rgba(188,140,255,.1); color:var(--purple); border:1px solid rgba(188,140,255,.28); }
-    .b-web  { --clr1:#3fb950; --clr2:#d29922; background:rgba(63,185,80,.1);   color:var(--green);  border:1px solid rgba(63,185,80,.28); }
+    /* PROJECT INDEX */
+    .index { list-style: none; }
+    .index::after { content: ''; display: block; border-top: 1px solid var(--rule); }
+    @media (min-width: 900px) { .index::after { margin: 0 calc(var(--gutter) * -.5); } }
+    .row {
+      position: relative; display: grid; gap: .5rem 2.5rem;
+      grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .row[hidden] { display: none; }
+    .row > * { min-width: 0; }
+    @media (min-width: 900px) {
+      .row { grid-template-columns: 15rem minmax(0, 1fr) 13rem; padding: 1.6rem 0; }
+    }
+    .row:hover, .row:focus-within { background: var(--tint); }
+    @media (min-width: 900px) {
+      .row { margin: 0 calc(var(--gutter) * -.5); padding-left: calc(var(--gutter) * .5); padding-right: calc(var(--gutter) * .5); }
+    }
 
-    .card-name { font-weight: 600; font-size: .88rem; color: var(--accent); font-family: var(--mono); word-break: break-word; }
-    .card-desc { font-size: .82rem; color: #8b949e; line-height: 1.6; flex: 1; }
-    .card-foot { display: flex; align-items: center; gap: .7rem; margin-top: .5rem; font-family: var(--mono); font-size: .67rem; color: var(--muted); }
-    .ldot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .py { background: #3572a5; } .ps { background: #012456; } .sh { background: #89e051; }
-    .js { background: #f1e05a; } .html { background: #e34c26; } .md { background: #555; }
-    .jsx { background: #61dafb; }
+    .name { font-family: var(--mono); font-weight: 500; font-size: .93rem; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; line-height: 1.4; }
+    .name::after { content: ''; position: absolute; inset: 0; }
+    .name:focus-visible { outline: none; }
+    .name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .row:hover .name { text-decoration: underline; text-underline-offset: 4px; }
+    .cat { display: block; margin-top: .2rem; font-size: .85rem; color: var(--muted); }
+
+    .desc { max-width: 64ch; line-height: 1.65; }
+    .desc a { position: relative; z-index: 1; color: var(--accent); text-underline-offset: 3px; }
+    .desc a:hover { color: var(--ink); }
+    .stack { font-size: .85rem; color: var(--muted); line-height: 1.55; }
 
     /* ABOUT */
-    .about-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; align-items: start; }
-    @media (max-width: 700px) { .about-wrap { grid-template-columns: 1fr; } }
-    .prose p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; line-height: 1.75; }
-    .prose p strong { color: var(--text); }
-    .prose a { color: var(--accent); text-decoration: none; }
-    .prose a:hover { text-decoration: underline; }
-    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
-    .tag { font-family: var(--mono); font-size: .67rem; padding: .2rem .55rem; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); transition: border-color .2s, color .2s; }
-    .tag:hover { border-color: var(--green); color: var(--green); }
-
-    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .info-row { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1.1rem; border-bottom: 1px solid var(--border); font-size: .82rem; }
-    .info-row:last-child { border-bottom: none; }
-    .info-row .k { color: var(--muted); font-size: .78rem; }
-    .info-row .v { font-family: var(--mono); font-size: .75rem; color: var(--accent); font-weight: 700; }
+    .about { display: grid; gap: 2.5rem 4rem; margin-top: 2rem; }
+    @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 1fr) 20rem; } }
+    .prose p { max-width: 62ch; line-height: 1.75; }
+    .prose p + p { margin-top: 1.1rem; }
+    .prose a { color: var(--accent); text-underline-offset: 3px; }
+    .prose a:hover { color: var(--ink); }
+    dl.facts div { padding: .8rem 0; border-top: 1px solid var(--rule); }
+    dl.facts div:last-child { border-bottom: 1px solid var(--rule); }
+    dl.facts dt { font-size: .85rem; color: var(--muted); }
+    dl.facts dd { margin-top: .1rem; }
 
     /* CONTACT */
-    #contact { background: var(--surface); }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
-    .ccard {
-      display: flex; align-items: center; gap: .9rem; padding: 1rem 1.2rem;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      text-decoration: none; color: var(--muted); font-size: .85rem;
-      transition: border-color .2s, color .2s, transform .18s;
-    }
-    .ccard:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
-    .ccard-ico { font-size: 1.3rem; }
-    .ccard-name { color: var(--text); font-weight: 600; margin-bottom: 2px; font-size: .88rem; }
-    .ccard-url { font-family: var(--mono); font-size: .67rem; }
+    .contact-list { list-style: none; margin-top: 2rem; border-bottom: 1px solid var(--rule); max-width: 40rem; }
+    .contact-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); text-decoration: none; }
+    .contact-list a:hover { background: var(--tint); }
+    .contact-list .who { font-weight: 500; }
+    .contact-list .handle { color: var(--muted); font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; text-align: right; }
+    .contact-list a:hover .handle { color: var(--accent); }
 
-    footer { padding: 1.8rem; text-align: center; font-family: var(--mono); font-size: .68rem; color: var(--muted); border-top: 1px solid var(--border); }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+    footer a { text-underline-offset: 3px; }
 
-    /* reveal */
-    .rv { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
-    .rv.vis { opacity: 1; transform: none; }
-    .project-link {
-      color: var(--accent);
-      text-decoration: underline;
-      }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* MOBILE NAV */
-    @media (max-width:580px) {
-      .menu-toggle { display: flex; }
-
-      nav ul#main-menu {
-        position: fixed;
-        top: 52px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(13,17,23,0.98);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--border);
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: max-height .3s ease, opacity .25s ease;
-        padding: 0 2rem;
-      }
-      nav ul#main-menu.open {
-        max-height: 240px;
-        opacity: 1;
-        padding: .6rem 2rem 1rem;
-      }
-      nav ul#main-menu li { width: 100%; }
-      nav ul#main-menu a {
-        display: block;
-        padding: .75rem 0;
-        border-bottom: 1px solid var(--border);
-        font-size: .85rem;
-      }
-      .terminal {
-        width: 100%;
-        max-width: 560px;
-      }
-
-      .tbody {
-        overflow-x: auto;
-      }
-
-      .tl.out {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-      }
-
-      @media (max-width: 580px) {
-        .terminal {
-          border-radius: 14px;
-        }
-
-        .tbody {
-          padding: .9rem;
-          font-size: .72rem;
-          line-height: 1.7;
-        }
-
-        .tl.cmd {
-          white-space: nowrap;
-        }
-
-        .tl.out {
-          padding-left: .8rem;
-        }
-      }
-      nav ul#main-menu li:last-child a { border-bottom: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo">mat<em>-jan</em></div>
-  <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-  <ul id="main-menu">
-    <li><a href="#repos">Repos</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="#top">mat-jan</a>
+    <nav aria-label="Główne">
+      <ul>
+        <li><a href="#projekty">Projekty</a></li>
+        <li><a href="#o-mnie">O mnie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="grid-bg"></div>
-  <div class="glow"></div>
-  <div class="hero-inner">
-    <div class="eyebrow">developer · hacker · builder</div>
-    <h1>mat<span class="acc">-jan</span><span class="cursor"></span></h1>
-    <p class="tagline">
-      Buduję narzędzia, które <strong>rozwiązują realne problemy</strong> —
-      od security research po embedded systems i automatyzację Windows.
-      Documenting the gaps the internet forgot.
-    </p>
-
-    <div class="terminal">
-      <div class="tbar">
-        <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
-        <span class="tlabel">mat-jan@github — bash</span>
-      </div>
-      <div class="tbody">
-        <div class="tl a1 cmd">whoami</div>
-        <div class="tl a2 out"><span class="ok">mat-jan</span> — developer · researcher · builder</div>
-
-        <div class="tl a3 cmd">cat focus.txt</div>
-        <div class="tl a4 out">
-          <span class="hi">security research</span> ·
-          <span class="hi">embedded systems</span> ·
-          <span class="hi">automation</span>
-        </div>
-
-        <div class="tl a5 cmd">systemctl status mat-jan</div>
-        <div class="tl a6 out">active (running) —
-          <span class="ok">building useful tools</span>
-        </div>
-
-        <div class="tl a7 cmd">cat principles.txt</div>
-        <div class="tl a8 out">
-          offline-first · documented · bilingual · open source
-        </div>
-
-        <br>
-
-        <div class="tl a9 cmd">./current-project.sh</div>
-        <div class="tl a10 out">
-            <span class="warn">researching</span> · prototyping · shipping
-        </div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Buduję narzędzia tam, gdzie gotowe rozwiązania zawodzą.</h1>
+      <p class="lead">
+        Security research, systemy wbudowane na Raspberry Pi i automatyzacja Windows.
+        Projekty działają offline i mają dokumentację po polsku i angielsku.
+      </p>
+      <div class="hero-links">
+        <a href="#projekty">Projekty</a>
+        <a href="https://github.com/mat-jan" target="_blank" rel="noopener">Profil na GitHubie</a>
       </div>
     </div>
   </div>
-</section>
 
-<!-- REPOS -->
-<section id="repos">
-  <div class="container">
-    <div class="rv">
-      <div class="sec-label">// github repositories</div>
-      <h2 class="sec-title">Wszystkie projekty</h2>
-      <p class="sec-sub"><span id="repo-count">15</span> publicznych repozytoriów — security research, embedded, automatyzacja, narzędzia.</p>
+  <!-- PROJEKTY -->
+  <section id="projekty">
+    <div class="wrap">
+      <h2>Projekty</h2>
+      <p class="section-intro">Publiczne repozytoria z GitHuba. Kliknij wiersz, żeby otworzyć repozytorium.</p>
+
+      <div class="filters" role="group" aria-label="Filtruj projekty według kategorii" id="filters"></div>
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+      <ul class="index" id="index">
+
+        <li class="row" data-cat="Security">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Apple-iOS-Screen-Time-Parental-Controls-Bypass" target="_blank" rel="noopener">Apple-iOS-Screen-Time-Parental-Controls-Bypass</a>
+            <span class="cat">Security</span>
+          </div>
+          <p class="desc">Proof of concept lokalnej podatności w iOS i iPadOS: konto dziecka zarządzane przez Screen Time omija wszystkie ograniczenia bez znajomości hasła rodzica. Opis po polsku i angielsku, osobna <a href="https://mat-jan.github.io/Apple-iOS-Screen-Time-Parental-Controls-Bypass/" target="_blank" rel="noopener">strona projektu</a>.</p>
+          <p class="stack">Security research, iOS, iPadOS</p>
+        </li>
+
+        <li class="row" data-cat="Narzędzia">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/media-tool" target="_blank" rel="noopener">media-tool</a>
+            <span class="cat">Narzędzia</span>
+          </div>
+          <p class="desc">Program w wierszu poleceń do identyfikacji, diagnostyki i obrazowania nośników danych: dysków, pendrive’ów i kart SD. Działa na macOS, Linux i Windows, bez zależności. Tylko odczyt, dopóki sam nie wybierzesz przywracania obrazu.</p>
+          <p class="stack">Python, macOS, Linux, Windows</p>
+        </li>
+
+        <li class="row" data-cat="Windows">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Prepare_Workstation" target="_blank" rel="noopener">Prepare_Workstation</a>
+            <span class="cat">Windows</span>
+          </div>
+          <p class="desc">Kreator z oknem graficznym do przygotowania nowego komputera firmowego: nazwa, zasilanie, usunięcie McAfee i starego Office’a, ciche instalacje aplikacji z pliku apps.json lub z pendrive’a, log i podsumowanie.</p>
+          <p class="stack">PowerShell, WinForms</p>
+        </li>
+
+        <li class="row" data-cat="Web">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/chess_layout" target="_blank" rel="noopener">chess_layout</a>
+            <span class="cat">Web</span>
+          </div>
+          <p class="desc">System do prowadzenia turnieju szachowego: panele nauczyciela i superadmina, generowanie par, wpisywanie wyników, eksport. Wdrożenie jedną komendą na VPS. Powstał dla XII LO im. Henryka Sienkiewicza w Warszawie.</p>
+          <p class="stack">FastAPI, React, PostgreSQL, systemd</p>
+        </li>
+
+        <li class="row" data-cat="Web">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/school-announcements" target="_blank" rel="noopener">school-announcements</a>
+            <span class="cat">Web</span>
+          </div>
+          <p class="desc">SchoolPulse, czyli ogłoszenia szkolne po polsku. Publiczna lista z filtrem klasy i panel administratora do dodawania, przypinania i wygaszania ogłoszeń. Terminy eksportują się do kalendarza (.ics), a aplikacja działa jako PWA.</p>
+          <p class="stack">Next.js, TypeScript, Supabase, Vercel</p>
+        </li>
+
+        <li class="row" data-cat="Web">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/mathclass" target="_blank" rel="noopener">mathclass</a>
+            <span class="cat">Web</span>
+          </div>
+          <p class="desc">System zadań matematycznych dla szkół: panele nauczyciela, ucznia i superadmina, limit czasu sesji, kary za błędy, statystyki, eksport CSV i zdjęcia w zadaniach. Działa lokalnie, bez chmury.</p>
+          <p class="stack">React, Node.js, Express, PostgreSQL, nginx</p>
+        </li>
+
+        <li class="row" data-cat="Web">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/webcodesite" target="_blank" rel="noopener">webcodesite</a>
+            <span class="cat">Web</span>
+          </div>
+          <p class="desc">Strona studia WebCodeSite: tworzenie stron internetowych dla firm w WordPressie albo w czystym HTML, CSS i JS. <a href="https://webcodesitestudio.matjan.dev/" target="_blank" rel="noopener">Zobacz stronę na żywo</a>.</p>
+          <p class="stack">HTML, CSS, JavaScript</p>
+        </li>
+
+        <li class="row" data-cat="Embedded i sieć">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Power-Monitor" target="_blank" rel="noopener">Power-Monitor</a>
+            <span class="cat">Embedded i sieć</span>
+          </div>
+          <p class="desc">Monitor zasilania 230 V na Raspberry Pi z optoizolatorem PC817. Wykrywa zanik i powrót napięcia bez bezpośredniego podłączenia do sieci, przez zasilacz USB 5 V, a powiadomienia wysyła przez webhook Discorda.</p>
+          <p class="stack">Python, Raspberry Pi, GPIO, Discord</p>
+        </li>
+
+        <li class="row" data-cat="Embedded i sieć">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Raspberry-Pi-offline-with-RTC" target="_blank" rel="noopener">Raspberry-Pi-offline-with-RTC</a>
+            <span class="cat">Embedded i sieć</span>
+          </div>
+          <p class="desc">Zegar DS3231 na Raspberry Pi Zero WH bez <code>hwclock</code>. Odczyt i zapis czasu przez <code>ioctl</code> z Pythona, bez dodatkowych pakietów i w pełni offline. Autostart przez systemd.</p>
+          <p class="stack">Python, systemd, I²C, DS3231</p>
+        </li>
+
+        <li class="row" data-cat="Embedded i sieć">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Pi-Hole_RaspberryPi_blocklist" target="_blank" rel="noopener">Pi-Hole_RaspberryPi_blocklist</a>
+            <span class="cat">Embedded i sieć</span>
+          </div>
+          <p class="desc">Własna lista blokowania domen dla Pi-hole na Raspberry Pi. Uzupełnia standardowe filtry, z naciskiem na prywatność i bezpieczeństwo sieci domowej.</p>
+          <p class="stack">Pi-hole, DNS</p>
+        </li>
+
+        <li class="row" data-cat="Security">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/block_dangerous_site" target="_blank" rel="noopener">block_dangerous_site</a>
+            <span class="cat">Security</span>
+          </div>
+          <p class="desc">Automatyczna aktualizacja pliku <code>hosts</code> w Windows na podstawie listy złośliwych domen CERT Polska. Robi kopię zapasową, pobiera aktualną listę i dopisuje nowe wpisy, bez zewnętrznych aplikacji.</p>
+          <p class="stack">PowerShell, CERT Polska</p>
+        </li>
+
+        <li class="row" data-cat="Windows">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Disaster_Recovery" target="_blank" rel="noopener">Disaster_Recovery</a>
+            <span class="cat">Windows</span>
+          </div>
+          <p class="desc">Skrypty do eksportu maszyn wirtualnych z Hornetsecurity VM Backup i Hyper-V do Proxmoxa. Przenoszą całe środowisko VM na wypadek awarii albo zmiany platformy.</p>
+          <p class="stack">PowerShell, Hyper-V, Proxmox</p>
+        </li>
+
+        <li class="row" data-cat="Windows">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/autohotkey_scripts" target="_blank" rel="noopener">autohotkey_scripts</a>
+            <span class="cat">Windows</span>
+          </div>
+          <p class="desc">Skrypty AutoHotkey do automatyzacji powtarzalnych zadań w Windows: skróty klawiszowe i makra do codziennej pracy.</p>
+          <p class="stack">AutoHotkey</p>
+        </li>
+
+        <li class="row" data-cat="Windows">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/File-Converter-Images-cropper" target="_blank" rel="noopener">File-Converter-Images-cropper</a>
+            <span class="cat">Windows</span>
+          </div>
+          <p class="desc">Program z oknem (EXE) do konwersji i kadrowania plików JPG, PNG, BMP, TIFF, DOCX i PDF. Wybierasz pliki albo folder i miejsce docelowe, a pasek postępu pokazuje stan. Interfejs po polsku i angielsku.</p>
+          <p class="stack">Python, Tkinter</p>
+        </li>
+
+        <li class="row" data-cat="Narzędzia">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/Business-PPTX-skill" target="_blank" rel="noopener">Business-PPTX-skill</a>
+            <span class="cat">Narzędzia</span>
+          </div>
+          <p class="desc">Skill dla Claude, który buduje prezentacje biznesowe (.pptx) zgodne z marką. Motyw pochodzi z konfigurowalnego pliku theme.json albo z istniejącego szablonu PowerPoint, więc obsługuje wiele marek.</p>
+          <p class="stack">Python, python-pptx</p>
+        </li>
+
+        <li class="row" data-cat="Web">
+          <div>
+            <a class="name" href="https://github.com/mat-jan/fake-typer" target="_blank" rel="noopener">fake-typer</a>
+            <span class="cat">Web</span>
+          </div>
+          <p class="desc">Symulator „hakerskiego” pisania na GitHub Pages. Wklejasz własny tekst i uderzasz w klawisze, a znaki pojawiają się na ekranie po jednym. To Ty piszesz, nie animacja.</p>
+          <p class="stack">HTML, JavaScript</p>
+        </li>
+
+      </ul>
     </div>
-    <div class="grid">
+  </section>
 
-      <!-- NEW 1 — Chess Tournament -->
-<a class="card rv" href="https://github.com/mat-jan/chess_layout" target="_blank" style="--clr1:#58a6ff;--clr2:#3fb950">
-  <div class="card-top">
-    <div class="card-icon">♟️</div>
-    <span class="badge b-web">Web App</span>
-  </div>
-  <div class="card-name">chess_layout</div>
-  <div class="card-desc">
-    System do zarządzania turniejem szachowym — panel teachera i superadmina, generowanie par, wpisywanie wyników, eksport. Wdrożenie jedną komendą na VPS (PostgreSQL + FastAPI + React/Vite), usługi systemd, Swagger UI. Projekt dla XII LO im. Henryka Sienkiewicza w Warszawie.
-  </div>
-  <div class="card-foot">
-    <span class="ldot py"></span>
-    FastAPI · React · PostgreSQL · systemd · VPS
-  </div>
-</a>
-
-<!-- NEW 2 — Business-PPTX-Skill -->
-<a class="card rv" href="https://github.com/mat-jan/Business-PPTX-skill" target="_blank" style="--clr1:#f78166;--clr2:#bc8cff">
-  <div class="card-top">
-    <div class="card-icon">📊</div>
-    <span class="badge b-web">Claude Skill</span>
-  </div>
-  <div class="card-name">Business-PPTX-Skill</div>
-  <div class="card-desc">
-    Uniwersalny skill dla Claude (Claude Code / Claude.ai), budujący profesjonalne prezentacje biznesowe (.pptx) spójne z marką — na podstawie konfigurowalnego theme.json, a nie sztywno wpisanej jednej marce. Wyciąga motyw z istniejącego szablonu PowerPoint, wspiera wiele brandów.
-  </div>
-  <div class="card-foot">
-    <span class="ldot py"></span>
-    Python · python-pptx · Claude Skill
-  </div>
-</a>
-
-      <!-- 1 -->
-      <a class="card rv b-sec" href="https://github.com/mat-jan/Apple-iOS-Screen-Time-Parental-Controls-Bypass" target="_blank" style="--clr1:#f78166;--clr2:#d29922">
-        <div class="card-top">
-          <div class="card-icon">🔐</div>
-          <span class="badge b-sec">Security PoC</span>
+  <!-- O MNIE -->
+  <section id="o-mnie">
+    <div class="wrap">
+      <h2>O mnie</h2>
+      <div class="about">
+        <div class="prose">
+          <p>Jestem developerem i researcherem. Buduję narzędzia tam, gdzie standardowe rozwiązania zawodzą, i dokumentuję rzeczy, których nikt inny nie opisał. Zwykle zakładam, że program ma działać offline.</p>
+          <p>Moje projekty układają się w kilka obszarów. Security research to PoC dla iOS Screen Time i blokowanie złośliwych domen na podstawie listy CERT Polska. Z systemów wbudowanych robię zegar DS3231 na Raspberry Pi bez <code>hwclock</code> i monitor zasilania 230 V z alertami na Discordzie. Na Windows automatyzuję przygotowanie stacji roboczych i migrację maszyn wirtualnych. Do tego dochodzą aplikacje webowe dla szkół.</p>
+          <p>Repozytoria opisuję po polsku i po angielsku, żeby przydawały się lokalnie i globalnie. Modele 3D publikuję na <a href="https://www.thingiverse.com/mat-jan" target="_blank" rel="noopener">Thingiverse</a> i <a href="https://www.printables.com/@matjan_3447545" target="_blank" rel="noopener">Printables</a>.</p>
         </div>
-        <div class="card-name">
-          Apple-iOS-Screen-Time-<br>
-          Parental-Controls-Bypass
-        </div>
-        <div class="card-desc">
-          Proof of Concept lokalnej podatności w Apple iOS/iPadOS — managed child account omija wszystkie ograniczenia Screen Time bez znajomości hasła rodzica. Bilingual (EN/PL). Dołączona <span class="project-link">strona projektu</span>.</div>
-        <div class="card-foot">
-          <span class="ldot md"></span>
-          Markdown · Security Research · iOS · iPadOS</div>
-      </a>
-
-      <!-- 2 — MathClass -->
-      <a class="card rv" href="https://github.com/mat-jan/mathclass" target="_blank" style="--clr1:#3fb950;--clr2:#58a6ff">
-        <div class="card-top">
-          <div class="card-icon">📐</div>
-          <span class="badge b-web">Web App</span>
-        </div>
-        <div class="card-name">mathclass</div>
-        <div class="card-desc">
-          System zadań matematycznych dla szkół — panel nauczyciela, ucznia i superadmina. Limit czasu sesji, kary za błędy, statystyki, eksport CSV. Upload zdjęć do zadań. Działa lokalnie, bez chmury.
-        </div>
-        <div class="card-foot">
-          <span class="ldot jsx"></span>
-          React · Node.js · Express · PostgreSQL · nginx
-        </div>
-      </a>
-
-      <!-- 3 -->
-      <a class="card rv" href="https://github.com/mat-jan/Raspberry-Pi-offline-with-RTC" target="_blank" style="--clr1:#3fb950;--clr2:#58a6ff">
-        <div class="card-top">
-          <div class="card-icon">🕐</div>
-          <span class="badge b-emb">Embedded</span>
-        </div>
-        <div class="card-name">Raspberry-Pi-offline-with-RTC</div>
-        <div class="card-desc">DS3231 RTC na Raspberry Pi Zero WH bez <code style="color:var(--accent);font-family:var(--mono)">hwclock</code>. Odczyt/zapis przez Python <code style="color:var(--accent);font-family:var(--mono)">ioctl</code> — zero dodatkowych pakietów, działa w pełni offline. Autostart przez systemd.</div>
-        <div class="card-foot"><span class="ldot py"></span>Python · systemd · I2C · DS3231 · Raspberry Pi</div>
-      </a>
-
-      <!-- 4 -->
-      <a class="card rv" href="https://github.com/mat-jan/Power-Monitor" target="_blank" style="--clr1:#d29922;--clr2:#f78166">
-        <div class="card-top">
-          <div class="card-icon">🔌</div>
-          <span class="badge b-emb">Embedded</span>
-        </div>
-        <div class="card-name">Power-Monitor</div>
-        <div class="card-desc">Monitor zasilania 230V na Raspberry Pi z optoizolatorem PC817. Wykrywa zanik i przywrócenie napięcia bez bezpośredniego podłączenia do sieci — przez zasilacz USB 5V. Powiadomienia wysyła na Discord webhook.</div>
-        <div class="card-foot"><span class="ldot py"></span>Python · Raspberry Pi · GPIO · Discord</div>
-      </a>
-
-      <!-- 5 -->
-      <a class="card rv" href="https://github.com/mat-jan/Pi-Hole_RaspberryPi_blocklist" target="_blank" style="--clr1:#d29922;--clr2:#3fb950">
-        <div class="card-top">
-          <div class="card-icon">🛡️</div>
-          <span class="badge b-net">Network</span>
-        </div>
-        <div class="card-name">Pi-Hole_RaspberryPi_blocklist</div>
-        <div class="card-desc">Lista blokowania domen dla Pi-hole na Raspberry Pi. Własna, utrzymywana blocklista uzupełniająca standardowe filtry — skupiona na prywatności i bezpieczeństwie sieci domowej.</div>
-        <div class="card-foot"><span class="ldot md"></span>Markdown · Pi-hole · DNS · Privacy</div>
-      </a>
-
-      <!-- 6 -->
-      <a class="card rv" href="https://github.com/mat-jan/Disaster_Recovery" target="_blank" style="--clr1:#58a6ff;--clr2:#bc8cff">
-        <div class="card-top">
-          <div class="card-icon">💾</div>
-          <span class="badge b-win">Windows / Infra</span>
-        </div>
-        <div class="card-name">Disaster_Recovery</div>
-        <div class="card-desc">Skrypty PowerShell do eksportu maszyn wirtualnych z Hornet Security VM Backup i Hyper-V do środowisk Proxmox. Automatyzuje migrację całego środowiska VM — na wypadek awarii lub zmiany platformy.</div>
-        <div class="card-foot"><span class="ldot ps"></span>PowerShell · Hyper-V · Proxmox · VM Migration</div>
-      </a>
-
-      <!-- 7 -->
-      <a class="card rv" href="https://github.com/mat-jan/Prepare_Workstation" target="_blank" style="--clr1:#58a6ff;--clr2:#3fb950">
-        <div class="card-top">
-          <div class="card-icon">🖥️</div>
-          <span class="badge b-win">Windows / Infra</span>
-        </div>
-        <div class="card-name">Prepare_Workstation</div>
-        <div class="card-desc">Zestaw skryptów PowerShell do automatycznego przygotowania nowego komputera firmowego — instalacja oprogramowania, konfiguracja środowiska, reset maszyny testowej. Jeden BAT uruchamia cały setup jako Administrator.</div>
-        <div class="card-foot"><span class="ldot ps"></span>PowerShell · Windows · IT Automation</div>
-      </a>
-
-      <!-- 8 -->
-      <a class="card rv" href="https://github.com/mat-jan/block_dangerous_site" target="_blank" style="--clr1:#d29922;--clr2:#58a6ff">
-        <div class="card-top">
-          <div class="card-icon">🚫</div>
-          <span class="badge b-net">Network</span>
-        </div>
-        <div class="card-name">block_dangerous_site</div>
-        <div class="card-desc">Automatyczna aktualizacja pliku <code style="color:var(--accent);font-family:var(--mono)">hosts</code> na Windows na podstawie listy złośliwych domen CERT Polska. Tworzy backup, pobiera aktualną listę i dodaje nowe wpisy — bez żadnych zewnętrznych aplikacji.</div>
-        <div class="card-foot"><span class="ldot ps"></span>PowerShell · CERT Polska · Windows · Security</div>
-      </a>
-
-      <!-- 9 -->
-      <a class="card rv" href="https://github.com/mat-jan/File-Converter-Images-cropper" target="_blank" style="--clr1:#bc8cff;--clr2:#58a6ff">
-        <div class="card-top">
-          <div class="card-icon">🖼️</div>
-          <span class="badge b-win">Windows Tool</span>
-        </div>
-        <div class="card-name">File-Converter-Images-cropper</div>
-        <div class="card-desc">GUI tool (EXE) do konwersji i kadrowania plików. Obsługuje JPG, PNG, BMP, TIFF, DOCX, PDF — wybierasz folder lub pliki, wskazujesz lokalizację docelową, pasek postępu pokazuje status. Bilingual (PL/EN).</div>
-        <div class="card-foot"><span class="ldot py"></span>Python · Tkinter · Image Processing</div>
-      </a>
-
-      <!-- 10 -->
-      <a class="card rv" href="https://github.com/mat-jan/sd-card-info-exporter" target="_blank" style="--clr1:#bc8cff;--clr2:#3fb950">
-        <div class="card-top">
-          <div class="card-icon">💿</div>
-          <span class="badge b-mac">macOS</span>
-        </div>
-        <div class="card-name">sd-card-info-exporter</div>
-        <div class="card-desc">Skrypt bash dla macOS odczytujący informacje o karcie SD z wbudowanego czytnika kart i eksportujący je do pliku CSV. Zero zależności — tylko bash dostępny domyślnie. Bilingual (PL/EN).</div>
-        <div class="card-foot"><span class="ldot sh"></span>Bash · macOS · CSV · SD Card</div>
-      </a>
-
-      <!-- 11 -->
-      <a class="card rv" href="https://github.com/mat-jan/fake-typer" target="_blank" style="--clr1:#3fb950;--clr2:#d29922">
-        <div class="card-top">
-          <div class="card-icon">⌨️</div>
-          <span class="badge b-web">Web / Fun</span>
-        </div>
-        <div class="card-name">fake-typer</div>
-        <div class="card-desc">Symulator "hakerskiego" pisania hostowany na GitHub Pages. Wklejasz własny tekst, uderzasz w klawisze — na ekranie pojawia się treść znak po znaku, z terminalową estetyką. To Ty "piszesz", nie animacja.</div>
-        <div class="card-foot"><span class="ldot html"></span>HTML · JS · GitHub Pages</div>
-      </a>
-
-      <!-- 12 -->
-      <a class="card rv" href="https://github.com/mat-jan/autohotkey_scripts" target="_blank" style="--clr1:#58a6ff;--clr2:#d29922">
-        <div class="card-top">
-          <div class="card-icon">⚙️</div>
-          <span class="badge b-win">Windows Tool</span>
-        </div>
-        <div class="card-name">autohotkey_scripts</div>
-        <div class="card-desc">Kolekcja skryptów AutoHotkey — automatyzacja powtarzalnych zadań na Windows, skróty klawiszowe, makra. Gotowe do użycia snippety dla codziennej pracy.</div>
-        <div class="card-foot"><span class="ldot md"></span>AutoHotkey · Windows Automation</div>
-      </a>
-
-      <!-- 13 -->
-      <a class="card rv" href="https://github.com/mat-jan/webcodesite" target="_blank" style="--clr1:#3fb950;--clr2:#58a6ff">
-        <div class="card-top">
-          <div class="card-icon">🌐</div>
-          <span class="badge b-web">Web</span>
-        </div>
-        <div class="card-name">webcodesite</div>
-        <div class="card-desc">Projekt strony webowej — prawdopodobnie związany z portfolio lub prezentacją kodu. Część szerszej pracy nad obecnością online.</div>
-        <div class="card-foot"><span class="ldot html"></span>HTML · CSS · Web</div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="rv">
-      <div class="sec-label">// about</div>
-      <h2 class="sec-title">Kim jestem</h2>
-    </div>
-    <div class="about-wrap">
-      <div class="prose rv">
-        <p>
-          Jestem <strong>mat-jan</strong> — developer i researcher, który buduje narzędzia tam, gdzie standardowe rozwiązania zawodzą.
-          Moim znakiem rozpoznawczym jest podejście <strong>offline-first</strong> i dokumentowanie rzeczy,
-          których nikt inny nie opisał.
-        </p>
-        <p>
-          W moich projektach widać kilka wyraźnych obszarów: <strong>security research</strong> (iOS Screen Time Bypass PoC, blokowanie złośliwych domen przez CERT Polska),
-          <strong>embedded systems</strong> (Raspberry Pi + DS3231 RTC bez hwclock, monitor zasilania 230V z Discord alertami),
-          <strong>Windows automation</strong> (PowerShell, AutoHotkey, przygotowanie stacji roboczych, disaster recovery dla VM).
-        </p>
-        <p>
-          Wszystkie repozytoria są dwujęzyczne (PL/EN) — piszę tak, żeby były użyteczne zarówno lokalnie jak i globalnie.
-          Jestem też aktywny na <a href="https://www.thingiverse.com/mat-jan">Thingiverse</a>, gdzie publikuję modele 3D,
-          i na <a href="https://x.com/technikgpt">@technikgpt</a>.
-        </p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span>
-          <span class="tag">AutoHotkey</span><span class="tag">Raspberry Pi</span><span class="tag">Pi-hole</span>
-          <span class="tag">DS3231</span><span class="tag">Hyper-V</span><span class="tag">Proxmox</span>
-          <span class="tag">iOS Security</span><span class="tag">CERT Polska</span><span class="tag">systemd</span>
-          <span class="tag">ioctl</span><span class="tag">Discord Webhooks</span><span class="tag">GitHub Pages</span>
-          <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
-          <span class="tag">offline-first</span><span class="tag">3D printing</span>
-        </div>
-      </div>
-
-      <div class="rv">
-        <div class="info-box">
-          <div class="info-row"><span class="k">GitHub</span><span class="v">mat-jan</span></div>
-          <div class="info-row"><span class="k">Public repos</span><span class="v">13</span></div>
-          <div class="info-row"><span class="k">Stack</span><span class="v">Python · PS · Bash</span></div>
-          <div class="info-row"><span class="k">Platforms</span><span class="v">Windows · Linux · macOS</span></div>
-          <div class="info-row"><span class="k">Hardware</span><span class="v">Raspberry Pi · RPi Zero</span></div>
-          <div class="info-row"><span class="k">Language</span><span class="v">PL / EN</span></div>
-          <div class="info-row"><span class="k">3D Printing</span><span class="v">Thingiverse: mat-jan</span></div>
-        </div>
+        <dl class="facts">
+          <div><dt>Języki</dt><dd>Python, PowerShell, JavaScript, TypeScript, AutoHotkey</dd></div>
+          <div><dt>Platformy</dt><dd>Windows, Linux, macOS</dd></div>
+          <div><dt>Sprzęt</dt><dd>Raspberry Pi, Raspberry Pi Zero</dd></div>
+          <div><dt>Dokumentacja</dt><dd>polski i angielski</dd></div>
+          <div><dt>Druk 3D</dt><dd>Thingiverse, Printables</dd></div>
+        </dl>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-grid rv">
-  <a class="ccard" href="https://github.com/mat-jan" target="_blank">
-    <span class="ccard-ico">⌥</span>
-    <div><div class="ccard-name">GitHub</div><div class="ccard-url">github.com/mat-jan</div></div>
-  </a>
-  <a class="ccard" href="https://www.thingiverse.com/mat-jan" target="_blank">
-    <span class="ccard-ico">⬡</span>
-    <div><div class="ccard-name">Thingiverse</div><div class="ccard-url">thingiverse.com/mat-jan</div></div>
-  </a>
-  <a class="ccard" href="https://www.printables.com/@matjan_3447545" target="_blank">
-    <span class="ccard-ico">⬡</span>
-    <div><div class="ccard-name">Printables</div><div class="ccard-url"></div></div>
-  </a>
-  <a class="ccard" href="https://x.com/technikgpt" target="_blank">
-    <span class="ccard-ico">✕</span>
-    <div><div class="ccard-name">Twitter / X</div><div class="ccard-url">@technikgpt</div></div>
-  </a>
-  <a class="ccard" href="https://discord.com/users/979785228690284574" target="_blank" rel="noopener noreferrer">
-    <span class="ccard-ico">💬</span>
-    <div><div class="ccard-name">Discord</div><div class="ccard-url">technik.gpt</div></div>
-  </a>
-</div>
-</section>
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <ul class="contact-list">
+        <li><a href="https://discord.com/users/979785228690284574" target="_blank" rel="noopener noreferrer"><span class="who">Discord</span><span class="handle">technik.gpt</span></a></li>
+        <li><a href="https://github.com/mat-jan" target="_blank" rel="noopener"><span class="who">GitHub</span><span class="handle">github.com/mat-jan</span></a></li>
+        <li><a href="https://x.com/technikgpt" target="_blank" rel="noopener"><span class="who">X</span><span class="handle">@technikgpt</span></a></li>
+        <li><a href="https://www.thingiverse.com/mat-jan" target="_blank" rel="noopener"><span class="who">Thingiverse</span><span class="handle">thingiverse.com/mat-jan</span></a></li>
+        <li><a href="https://www.printables.com/@matjan_3447545" target="_blank" rel="noopener"><span class="who">Printables</span><span class="handle">printables.com/@matjan_3447545</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <a href="https://matjan.dev">matjan.dev</a> · hosted on <a href="https://pages.github.com">GitHub Pages</a> · <span style="color:var(--green)">●</span> open source
+  <div class="wrap">
+    <span>© 2026 mat-jan</span>
+    <span><a href="https://matjan.dev">matjan.dev</a>, hostowane na <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></span>
+  </div>
 </footer>
 
 <script>
-  // Scroll reveal
-  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.08 });
-  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+  // Filtr projektów po kategorii. Bez JS wszystkie projekty są widoczne.
+  (function () {
+    const rows = Array.from(document.querySelectorAll('#index .row'));
+    const box = document.getElementById('filters');
+    const status = document.getElementById('filter-status');
+    if (!rows.length || !box) return;
 
-  // Dynamiczna liczba publicznych repozytoriów z GitHub API
-  (function() {
-    const repoCount = document.getElementById('repo-count');
-    if (!repoCount) return;
-    fetch('https://api.github.com/users/mat-jan/repos?per_page=100')
-      .then(response => {
-        if (!response.ok) throw new Error('GitHub API error');
-        return response.json();
-      })
-      .then(repos => {
-        const publicRepos = repos.filter(r => r.private === false);
-        repoCount.textContent = publicRepos.length;
-      })
-      .catch(() => {
-        repoCount.textContent = 'kilka';
-      });
-  })();
+    const cats = ['Wszystkie'];
+    rows.forEach(r => { if (!cats.includes(r.dataset.cat)) cats.push(r.dataset.cat); });
 
-  // Mobilne menu (hamburger)
-  (function() {
-    const toggle = document.querySelector('.menu-toggle');
-    const menu = document.getElementById('main-menu');
-    if (!toggle || !menu) return;
+    const count = c => c === 'Wszystkie' ? rows.length : rows.filter(r => r.dataset.cat === c).length;
 
-    toggle.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    cats.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.dataset.cat = c;
+      b.innerHTML = c + '<span class="n">' + count(c) + '</span>';
+      box.appendChild(b);
     });
 
-    menu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!menu.classList.contains('open')) return;
-      if (menu.contains(e.target) || toggle.contains(e.target)) return;
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const c = b.dataset.cat;
+      box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      rows.forEach(r => { r.hidden = !(c === 'Wszystkie' || r.dataset.cat === c); });
+      status.textContent = 'Pokazano ' + count(c) + ' z ' + rows.length + ' projektów: ' + c + '.';
     });
   })();
 </script>
