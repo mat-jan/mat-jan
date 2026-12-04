@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="mat-jan. Buduję narzędzia tam, gdzie gotowe rozwiązania zawodzą.">
+  <rect width="1200" height="320" rx="18" fill="#121513"/>
+  <g stroke="#2B312E" stroke-width="1">
+    <path d="M64 92H1136M64 244H1136"/>
+  </g>
+  <g font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20">
+    <text x="64" y="62" fill="#6EC3A5">mat-jan</text>
+    <text x="1136" y="62" fill="#99A19B" text-anchor="end">matjan.dev</text>
+    <text x="64" y="284" fill="#99A19B">security research · embedded · automatyzacja Windows · web</text>
+  </g>
+  <g font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="500" fill="#E7E9E4" letter-spacing="-1">
+    <text x="64" y="160">Buduję narzędzia tam, gdzie</text>
+    <text x="64" y="220">gotowe rozwiązania zawodzą.</text>
+  </g>
+</svg>
