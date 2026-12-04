@@ -47,6 +47,11 @@
     nav a { text-decoration: none; color: var(--muted); font-size: .95rem; padding: .4rem 0; }
     nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 
+    @media (max-width: 480px) {
+      header .wrap { flex-direction: column; align-items: flex-start; justify-content: center; height: auto; padding-top: .8rem; padding-bottom: .6rem; }
+      nav ul { flex-wrap: wrap; gap: 0 1rem; }
+    }
+
     /* HERO */
     .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 9vw, 6.5rem); }
     h1 { font-size: clamp(2.3rem, 6.2vw, 4.4rem); font-weight: 500; line-height: 1.06; letter-spacing: -.028em; max-width: 17ch; }
@@ -59,6 +64,15 @@
     section { padding: clamp(3rem, 7vw, 5rem) 0; scroll-margin-top: 0; }
     h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.2; }
     .section-intro { color: var(--muted); max-width: 60ch; margin-top: .6rem; }
+
+    /* ACHIEVEMENTS */
+    #osiagniecia { padding-top: 0; }
+    .awards { list-style: none; margin-top: 2rem; border-bottom: 1px solid var(--rule); }
+    .award { display: grid; gap: .5rem 2.5rem; grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+    @media (min-width: 900px) { .award { grid-template-columns: 15rem minmax(0, 1fr) 13rem; padding: 1.6rem 0; } }
+    .place { font-family: var(--mono); font-weight: 500; font-size: .93rem; color: var(--accent); line-height: 1.4; }
+    .award h3 { font-size: 1rem; font-weight: 600; line-height: 1.45; }
+    .award h3 + p { margin-top: .35rem; }
 
     /* FILTERS */
     .filters { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; margin: 2rem 0 .5rem; }
@@ -137,6 +151,7 @@
     <a class="wordmark" href="#top">mat-jan</a>
     <nav aria-label="Główne">
       <ul>
+        <li><a href="#osiagniecia">Osiągnięcia</a></li>
         <li><a href="#projekty">Projekty</a></li>
         <li><a href="#o-mnie">O mnie</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
@@ -159,6 +174,37 @@
       </div>
     </div>
   </div>
+
+  <!-- OSIĄGNIĘCIA -->
+  <section id="osiagniecia">
+    <div class="wrap">
+      <h2>Osiągnięcia</h2>
+      <ul class="awards">
+        <li class="award">
+          <div>
+            <span class="place">2. miejsce</span>
+            <span class="cat"><time datetime="2026-12-04">04.12.2026</time></span>
+          </div>
+          <div>
+            <h3>V ElektroEkologiczny Hackathon</h3>
+            <p class="desc">Gra edukacyjna przygotowana przy użyciu narzędzi AI, zachęcająca młodzież do oddawania elektrośmieci do specjalnych miejsc zbiórki.</p>
+          </div>
+          <p class="stack">Centrum ElektroEkologii</p>
+        </li>
+        <li class="award">
+          <div>
+            <span class="place">Finalista</span>
+            <span class="cat">2025/26</span>
+          </div>
+          <div>
+            <h3>Konkurs STEM PW, Warszawa</h3>
+            <p class="desc">Konkurs organizowany przez Wydział Elektroniki i Technik Informacyjnych Politechniki Warszawskiej.</p>
+          </div>
+          <p class="stack">Politechnika Warszawska</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <!-- PROJEKTY -->
   <section id="projekty">
