@@ -32,7 +32,6 @@ Jestem developerem i researcherem. Buduję narzędzia, które mają działać ta
 | [mathclass](https://github.com/mat-jan/mathclass) | Zadania matematyczne dla szkół z panelami nauczyciela i ucznia | React, Node.js, PostgreSQL |
 | [Power-Monitor](https://github.com/mat-jan/Power-Monitor) | Wykrywanie zaniku prądu na Raspberry Pi z alertami na Discordzie | Python, GPIO |
 | [Raspberry-Pi-offline-with-RTC](https://github.com/mat-jan/Raspberry-Pi-offline-with-RTC) | Zegar DS3231 bez `hwclock`, w pełni offline | Python, I²C, systemd |
-| [Apple-iOS-Screen-Time-Parental-Controls-Bypass](https://github.com/mat-jan/Apple-iOS-Screen-Time-Parental-Controls-Bypass) | Proof of concept podatności w Czasie przed ekranem | Security research |
 
 Wszystkie projekty z opisami są na [matjan.dev](https://matjan.dev/#projekty).
 
